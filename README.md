@@ -25,6 +25,11 @@ to misread. Read [how we reconstructed the original message](data/en/ENGLISH.md)
 with scans, the recovered line, a correction-by-correction audit, and a
 [side-by-side visual comparison](data/en/crypted-en-comparison.png).
 
+**The book's own method does not work:** the chapter aligns key columns by
+comparing letter counts in A–Z order, but its square shifts the columns along
+the unknown mixed alphabet. On both puzzles this finds the true shift for only
+1–2 of 21 column pairs. Read [the analysis of the book's method](BOOK-METHOD.md).
+
 ## Running the implementations
 
 Each language README contains its version requirements, build/run commands,
@@ -336,7 +341,8 @@ The [anomaly image](data/ru/anomaly-ru.png) records this finding.
 `wasm/` contains the Zig Wasm wrapper, build, Bun CLI, and JS tests.
 `docs/` contains the static web app, built Wasm binary, and licensed dictionary.
 `data/ru/` and `data/en/` contain the puzzle assets for each language. `scripts/` contains cross-language
-utilities, and `benchmarks/` stores raw timing results.
+utilities, and `benchmarks/` stores raw timing results. [`BOOK-METHOD.md`](BOOK-METHOD.md)
+tests the chapter's own method with `scripts/book_method.py`.
 
 The native implementations keep aggregate model counts in `tri.txt` and `quad.txt`.
 Each line contains a positive count, a space, and concatenated Russian n-grams
