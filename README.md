@@ -28,7 +28,9 @@ with scans, the recovered line, a correction-by-correction audit, and a
 **The book's own method does not work:** the chapter aligns key columns by
 comparing letter counts in A–Z order, but its square shifts the columns along
 the unknown mixed alphabet. On both puzzles this finds the true shift for only
-1–2 of 21 column pairs. Read [the analysis of the book's method](BOOK-METHOD.md).
+1–2 of 21 column pairs. The Russian edition's translator spotted this and
+proposed a Bayesian fix that does recover the shifts when they are chosen by
+total probability. Read [the analysis of both methods](BOOK-METHOD.md).
 
 ## Running the implementations
 
@@ -342,7 +344,8 @@ The [anomaly image](data/ru/anomaly-ru.png) records this finding.
 `docs/` contains the static web app, built Wasm binary, and licensed dictionary.
 `data/ru/` and `data/en/` contain the puzzle assets for each language. `scripts/` contains cross-language
 utilities, and `benchmarks/` stores raw timing results. [`BOOK-METHOD.md`](BOOK-METHOD.md)
-tests the chapter's own method with `scripts/book_method.py`.
+tests the chapter's own method with `scripts/book_method.py` and the Russian
+translator's alternative with `scripts/translator_method.py`.
 
 The native implementations keep aggregate model counts in `tri.txt` and `quad.txt`.
 Each line contains a positive count, a space, and concatenated Russian n-grams
